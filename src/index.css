@@ -5,6 +5,7 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
+  /* below is default and wont change with context  */
   background-color: #242424;  
 
   font-synthesis: none;
