@@ -33,4 +33,9 @@ export default defineConfig({
       type: 'module',
     },
   })],
+  server: {
+    headers: {
+      'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
+    },
+  },
 })
