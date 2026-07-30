@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { Typography } from "@mui/material";
 
+
 // TODO: possibly seperate to a diff file
 interface User {
     first_name: string,
