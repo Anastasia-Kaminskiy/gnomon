@@ -19,7 +19,7 @@ export const GoogleLogInButton = () => {
     const [userAccessToken, setUserAccessToken] = useState<null | string>(null);
 
     const login = useGoogleLogin({
-        scope: "https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/userinfo.profile",
+        scope: "https://www.googleapis.com/auth/calendar https://www.googleapis.com/auth/userinfo.profile",
         flow:"implicit",
         onSuccess: tokenResponse => {
             console.log(tokenResponse);
@@ -27,14 +27,51 @@ export const GoogleLogInButton = () => {
         },
     });
 
+    const getAllCalanders = async () => {
+      try {
+            const response = await axios.get(
+            'https://www.googleapis.com/calendar/v3/users/me/calendarList',
+            {
+                headers: {
+                'Authorization': `Bearer ${userAccessToken}`,
+                },
+            }
+            );
+
+            const calandersList = response.data.items.map(entry => entry) 
+            console.log(calandersList);
+
+        } catch (error) {
+           console.log(error);
+            
+        }
+    }
+
+    const getAllEventsOfCalendar = async (calendarId : str) => {
+        try {
+            const response = await axios.get(
+            `https://www.googleapis.com/calendar/v3/calendars/${calendarId}/events`,
+            {
+                headers: {
+                'Authorization': `Bearer ${userAccessToken}`,
+                },
+            }
+            );
+            console.log(response.data);
+
+        } catch (error) {
+           console.log(error);
+            
+        }
+    }
+
     const getCalendarEventsThisMonth = async () => {
-    // 1. Define the boundaries for July 2026
-        const timeMin = '2026-07-01T00:00:00Z';
-        const timeMax = '2026-08-01T00:00:00Z'; 
+        const timeMin = '2026-11-01T00:00:00Z';
+        const timeMax = '2027-12-22T00:00:00Z'; 
 
         try {
             const response = await axios.get(
-            'https://www.googleapis.com/calendar/v3/calendars/primary/events',
+            'https://www.googleapis.com/calendar/v3/calendars/custom-calander/events',
             {
                 headers: {
                 'Authorization': `Bearer ${userAccessToken}`,
@@ -61,6 +98,7 @@ export const GoogleLogInButton = () => {
             return events;
 
         } catch (error) {
+           console.log("error whomp whomp");
             
         }
     }
@@ -115,6 +153,12 @@ export const GoogleLogInButton = () => {
             </button>
             <button onClick={() => signOut()}>
                 sign out
+            </button>
+            <button onClick={getAllCalanders}>
+              get all calanders
+            </button>
+            <button onClick={() => getAllEventsOfCalendar("anastasiakaminskiy@gmail.com")}>
+              get all events of calander
             </button>
             <Typography>
                 hello {user?.first_name}!
